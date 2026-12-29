@@ -820,6 +820,27 @@ test("fails closed on editors without the expected internals", () => {
   expect(capability(editor)).toBeUndefined();
 });
 
+test.each([
+  ["look different", () => ({ rows: [{ line: 0 }] })],
+  [
+    "can't be read",
+    () => {
+      throw new Error("not ready");
+    },
+  ],
+])("leaves out what needs Pi's wrapped rows if they %s", (_, layout) => {
+  class Changed extends CustomEditor {
+    getVisualLayout = layout;
+  }
+  const port = portFor(
+    new Changed(tui as never, theme as never, createKeybindings()),
+  );
+  expect(port).toBeDefined();
+  expect(port?.layout).toBeUndefined();
+  expect(port?.rows).toBeUndefined();
+  expect(port?.view).toBeUndefined();
+});
+
 // Editors that rearrange Pi's rows after rendering them, as framing
 // extensions do: the rows no longer match Pi's layout.
 class Railed extends CustomEditor {
