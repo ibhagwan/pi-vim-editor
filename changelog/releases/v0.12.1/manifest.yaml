@@ -1,0 +1,8 @@
+created: 2026-12-29
+title: Visual mode on Pi 1.11 and newer
+intro: >-
+  Visual mode, reselecting with `gv`, and the motions that follow wrapped rows work
+  again on Pi 1.11 and newer. Earlier Pi versions from 1.8 on remain supported.
+source:
+  mode: sync-stable-queue
+  previous_stable: v0.12.0
